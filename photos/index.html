@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Erman Lab Website</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0D1B2A;
+    --slate: #1C3A5E;
+    --slate-light: #254d7a;
+    --ice: #5BBFCF;
+    --ice-dim: #3a9aac;
+    --silver: #C8D6E0;
+    --silver-dim: #8faabf;
+    --white: #F0F6FA;
+    --text-body: #b8cdd9;
+    --card-bg: #12283d;
+    --card-border: #1e3f5c;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  *, *::before, *::after { box-sizing: inherit; margin: 0; padding: 0; }
+  html, body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: env(safe-area-inset-top, 0px);
+    left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.1rem 3rem;
+    background: rgba(13,27,42,0.94);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(91,191,207,0.12);
+  }
+  .nav-logo { font-family: 'Source Serif 4', serif; font-size: 1.15rem; font-weight: 600; color: var(--white); }
+  .nav-logo span { color: var(--ice); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--silver-dim); font-size: 0.82rem; font-weight: 500; letter-spacing: 0.03em; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--ice); }
+
+  /* HERO */
+  #home {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 3rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 70% 40%, #1a4a6e 0%, transparent 70%),
+                radial-gradient(ellipse 50% 40% at 20% 80%, #0a3352 0%, transparent 60%),
+                var(--navy);
+  }
+  .hero-molecule { position: absolute; right: -60px; top: 50%; transform: translateY(-52%); opacity: 0.18; width: 680px; }
+  .hero-content { position: relative; z-index: 2; max-width: 640px; }
+  .hero-eyebrow { font-size: 0.75rem; font-weight: 500; color: var(--ice); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 1.2rem; display: flex; align-items: center; gap: 0.7rem; }
+  .hero-eyebrow::before { content: ''; display: block; width: 28px; height: 1px; background: var(--ice); }
+  h1 { font-family: 'Source Serif 4', serif; font-size: clamp(2.8rem, 5.5vw, 4.2rem); font-weight: 300; line-height: 1.12; color: var(--white); margin-bottom: 1.5rem; }
+  h1 em { font-style: italic; color: var(--ice); font-weight: 300; }
+  .hero-lead { font-size: 1.05rem; color: var(--text-body); line-height: 1.7; max-width: 520px; margin-bottom: 2.5rem; font-weight: 300; }
+  .hero-cta { display: inline-flex; align-items: center; gap: 0.6rem; background: transparent; border: 1px solid var(--ice); color: var(--ice); padding: 0.75rem 1.8rem; font-size: 0.85rem; font-weight: 500; font-family: 'Inter', sans-serif; letter-spacing: 0.04em; cursor: pointer; text-decoration: none; transition: background 0.2s, color 0.2s; }
+  .hero-cta:hover { background: var(--ice); color: var(--navy); }
+
+  /* SECTIONS */
+  section { padding: 7rem 3rem; }
+  .section-inner { max-width: 1080px; margin: 0 auto; }
+  .section-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ice); margin-bottom: 0.8rem; }
+  h2 { font-family: 'Source Serif 4', serif; font-size: clamp(1.9rem, 3.5vw, 2.7rem); font-weight: 400; line-height: 1.2; color: var(--white); margin-bottom: 1.2rem; }
+  .section-intro { font-size: 1rem; color: var(--text-body); line-height: 1.75; max-width: 620px; font-weight: 300; margin-bottom: 4rem; }
+  .ice-rule { width: 36px; height: 2px; background: var(--ice); margin-bottom: 2rem; }
+
+  /* ABOUT */
+  #about { background: var(--navy); border-top: 1px solid var(--card-border); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .about-stat-row { display: flex; flex-direction: column; gap: 2rem; margin-top: 2rem; }
+  .stat-number { font-family: 'Source Serif 4', serif; font-size: 3rem; font-weight: 300; color: var(--ice); line-height: 1; }
+  .stat-label { font-size: 0.8rem; color: var(--silver-dim); letter-spacing: 0.05em; margin-top: 0.3rem; }
+  .about-text p { color: var(--text-body); line-height: 1.8; font-size: 0.97rem; font-weight: 300; margin-bottom: 1.2rem; }
+  .about-text p:last-child { margin-bottom: 0; }
+
+  /* RESEARCH */
+  #research { background: #0a1929; border-top: 1px solid var(--card-border); }
+  .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5px; background: var(--card-border); border: 1.5px solid var(--card-border); }
+  .project-card { background: var(--card-bg); padding: 2.8rem 2.5rem; transition: background 0.25s; }
+  .project-card:hover { background: #172f47; }
+  .project-icon { width: 48px; height: 48px; margin-bottom: 1.8rem; opacity: 0.85; }
+  .project-tag { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ice-dim); margin-bottom: 0.6rem; }
+  h3 { font-family: 'Source Serif 4', serif; font-size: 1.35rem; font-weight: 400; color: var(--white); line-height: 1.3; margin-bottom: 1rem; }
+  .project-desc { font-size: 0.88rem; color: var(--text-body); line-height: 1.75; font-weight: 300; }
+  .project-methods { margin-top: 1.6rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .method-tag { font-size: 0.68rem; font-weight: 500; color: var(--silver-dim); border: 1px solid var(--card-border); padding: 0.25rem 0.65rem; letter-spacing: 0.04em; }
+
+  /* TEAM */
+  #team { background: var(--navy); border-top: 1px solid var(--card-border); }
+  .team-pi { display: grid; grid-template-columns: 200px 1fr; gap: 3rem; align-items: start; margin-bottom: 4rem; padding-bottom: 4rem; border-bottom: 1px solid var(--card-border); }
+  .team-avatar { width: 200px; height: 200px; background: var(--card-bg); border: 1px solid var(--card-border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; position: relative; overflow: hidden; }
+  .team-avatar svg { opacity: 0.25; }
+  .team-avatar img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+  .team-avatar-label { font-size: 0.6rem; color: var(--silver-dim); position: absolute; bottom: 0.4rem; left: 0; right: 0; text-align: center; letter-spacing: 0.08em; text-transform: uppercase; }
+  .pi-name { font-family: 'Source Serif 4', serif; font-size: 1.7rem; font-weight: 400; color: var(--white); margin-bottom: 0.3rem; }
+  .pi-title { font-size: 0.82rem; color: var(--ice); letter-spacing: 0.06em; text-transform: uppercase; font-weight: 500; margin-bottom: 1.2rem; }
+  .pi-bio { font-size: 0.92rem; color: var(--text-body); line-height: 1.8; font-weight: 300; }
+  .pi-bio p { margin-bottom: 0.9rem; }
+  .pi-bio p:last-child { margin-bottom: 0; }
+
+  .team-section-label { font-family: 'Source Serif 4', serif; font-size: 1.15rem; font-weight: 400; color: var(--silver); margin-bottom: 2rem; }
+  .members-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+  .member-card { background: var(--card-bg); border: 1px solid var(--card-border); padding: 0; transition: border-color 0.2s; }
+  .member-card:hover { border-color: var(--ice-dim); }
+  .member-photo { width: 100%; aspect-ratio: 1; background: #0d2236; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+  .member-photo svg { opacity: 0.18; }
+  .member-photo img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+  .member-info { padding: 1.1rem 1rem; }
+  .member-name { font-family: 'Source Serif 4', serif; font-size: 0.95rem; font-weight: 400; color: var(--white); margin-bottom: 0.2rem; }
+  .member-role { font-size: 0.72rem; color: var(--ice-dim); font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; }
+
+  /* PAST MEMBERS */
+  /* IP SECTION */
+  .ip-list { display: flex; flex-direction: column; gap: 1.2rem; margin-top: 0.5rem; }
+  .ip-item { display: flex; align-items: flex-start; gap: 1.2rem; padding: 1.4rem 1.6rem; background: var(--card-bg); border: 1px solid var(--card-border); transition: border-color 0.2s; }
+  .ip-item:hover { border-color: var(--ice-dim); }
+  .ip-status { flex-shrink: 0; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.3rem 0.7rem; border-radius: 2px; margin-top: 0.1rem; white-space: nowrap; }
+  .ip-pending { background: rgba(91,191,207,0.12); color: var(--ice); border: 1px solid rgba(91,191,207,0.3); }
+  .ip-granted { background: rgba(100,200,120,0.12); color: #7ecf8e; border: 1px solid rgba(100,200,120,0.3); }
+  .ip-body { flex: 1; }
+  .ip-title { font-family: 'Source Serif 4', serif; font-size: 0.95rem; font-weight: 400; color: var(--white); margin-bottom: 0.4rem; line-height: 1.5; }
+  .ip-meta { font-size: 0.75rem; color: var(--silver-dim); font-weight: 300; }
+  .ip-meta a { color: var(--ice-dim); text-decoration: none; }
+  .ip-meta a:hover { color: var(--ice); text-decoration: underline; }
+
+  .past-members-wrap { margin-top: 4rem; padding-top: 4rem; border-top: 1px solid var(--card-border); }
+  .past-members-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.2rem; margin-top: 2rem; }
+  .past-card { background: transparent; border: 1px solid var(--card-border); transition: border-color 0.2s; }
+  .past-card:hover { border-color: var(--ice-dim); }
+  .past-photo { width: 100%; aspect-ratio: 1; background: #0a1e30; overflow: hidden; position: relative; }
+  .past-photo img { width: 100%; height: 100%; object-fit: cover; object-position: top center; filter: grayscale(25%); transition: filter 0.3s; }
+  .past-card:hover .past-photo img { filter: grayscale(0%); }
+  .past-info { padding: 0.8rem 0.9rem; }
+  .past-name { font-family: 'Source Serif 4', serif; font-size: 0.85rem; font-weight: 400; color: var(--silver); margin-bottom: 0.15rem; line-height: 1.3; }
+  .past-degree { font-size: 0.68rem; color: var(--ice-dim); font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; }
+  .past-affil { font-size: 0.68rem; color: var(--silver-dim); font-weight: 300; margin-top: 0.2rem; line-height: 1.4; }
+  .past-thesis { font-size: 0.65rem; color: var(--silver-dim); font-weight: 300; font-style: italic; margin-top: 0.3rem; line-height: 1.4; border-top: 1px solid rgba(91,191,207,0.1); padding-top: 0.3rem; }
+  @media (max-width: 1000px) { .past-members-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 600px) { .past-members-grid { grid-template-columns: repeat(2, 1fr); } }
+
+  /* ALUMNI GRIDS */
+  .su-alumni-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.8rem; margin-top: 2rem; }
+  .su-card { background: var(--card-bg); border: 1px solid var(--card-border); padding: 0.9rem 1rem; transition: border-color 0.2s; }
+  .su-card:hover { border-color: var(--ice-dim); }
+  .su-name { font-family: 'Source Serif 4', serif; font-size: 0.85rem; font-weight: 400; color: var(--silver); line-height: 1.3; margin-bottom: 0.2rem; }
+  .su-year { font-size: 0.68rem; color: var(--ice-dim); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+  .su-affil { font-size: 0.7rem; color: var(--silver-dim); font-weight: 300; margin-top: 0.25rem; line-height: 1.4; }
+  @media (max-width: 1000px) { .su-alumni-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 600px) { .su-alumni-grid { grid-template-columns: repeat(2, 1fr); } }
+
+  /* ALUMNI LIST */
+  .alumni-list { display: flex; flex-direction: column; border: 1px solid var(--card-border); margin-top: 1.5rem; }
+  .alumni-row { padding: 0.6rem 1.1rem; border-bottom: 1px solid var(--card-border); font-size: 0.84rem; color: var(--text-body); line-height: 1.4; }
+  .alumni-row:last-child { border-bottom: none; }
+  .alumni-row:nth-child(odd) { background: rgba(91,191,207,0.03); }
+  .alumni-link { color: var(--ice); text-decoration: none; font-weight: 500; }
+  .alumni-link:hover { color: var(--white); }
+  .alumni-degree { color: var(--ice-dim); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.04em; }
+  .alumni-affil { color: var(--silver-dim); font-size: 0.8rem; }
+
+  /* PUBLICATIONS */
+  #publications { background: #0a1929; border-top: 1px solid var(--card-border); }
+  .pub-list { display: flex; flex-direction: column; }
+  .pub-item { padding: 1.6rem 0; border-bottom: 1px solid var(--card-border); display: grid; grid-template-columns: 54px 1fr; gap: 1.2rem; }
+  .pub-year { font-family: 'Source Serif 4', serif; font-size: 0.8rem; color: var(--ice-dim); padding-top: 0.15rem; }
+  .pub-title { font-size: 0.9rem; color: var(--silver); line-height: 1.55; font-weight: 400; margin-bottom: 0.3rem; }
+  .pub-title a { color: var(--silver); text-decoration: none; }
+  .pub-title a:hover { color: var(--ice); }
+  .pub-authors { font-size: 0.78rem; color: var(--silver-dim); font-weight: 300; }
+  .pub-journal { font-size: 0.78rem; color: var(--ice-dim); font-style: italic; margin-top: 0.2rem; }
+  .pub-more { margin-top: 2.5rem; }
+  .pub-more a { font-size: 0.82rem; color: var(--ice); text-decoration: none; border-bottom: 1px solid var(--ice-dim); padding-bottom: 0.1rem; letter-spacing: 0.03em; }
+  .pub-more a:hover { color: var(--white); border-color: var(--white); }
+
+  /* CONTACT */
+  #contact { background: var(--navy); border-top: 1px solid var(--card-border); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .contact-details { display: flex; flex-direction: column; gap: 1.4rem; }
+  .contact-row { display: grid; grid-template-columns: 90px 1fr; gap: 1rem; }
+  .contact-row-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ice); padding-top: 0.1rem; }
+  .contact-row-val { font-size: 0.9rem; color: var(--text-body); line-height: 1.6; font-weight: 300; }
+  .contact-row-val a { color: var(--ice); text-decoration: none; }
+  .contact-row-val a:hover { text-decoration: underline; }
+  .contact-message { font-family: 'Source Serif 4', serif; font-size: 1.5rem; font-weight: 300; font-style: italic; color: var(--silver); line-height: 1.5; }
+  .contact-message span { color: var(--ice); }
+
+  /* FOOTER */
+  footer { background: #080f18; padding: 2rem 3rem; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--card-border); }
+  .footer-left { font-family: 'Source Serif 4', serif; font-size: 0.9rem; color: var(--silver-dim); }
+  .footer-right { font-size: 0.75rem; color: var(--silver-dim); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .members-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.4rem; }
+    .nav-links { display: none; }
+    section { padding: 4.5rem 1.4rem; }
+    #home { padding: 0 1.4rem 4rem; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .hero-molecule { width: 320px; opacity: 0.09; right: -120px; }
+    .team-pi { grid-template-columns: 1fr; }
+    .team-avatar { width: 140px; height: 140px; }
+    .members-grid { grid-template-columns: repeat(2, 1fr); }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    .pub-item { grid-template-columns: 1fr; gap: 0.2rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Erman<span>Lab</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#ip">IP</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <svg class="hero-molecule" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
+    <g stroke="#5BBFCF" stroke-width="1.5" fill="none" opacity="1">
+      <line x1="300" y1="300" x2="180" y2="200"/><line x1="300" y1="300" x2="420" y2="200"/>
+      <line x1="300" y1="300" x2="380" y2="420"/><line x1="300" y1="300" x2="160" y2="400"/>
+      <line x1="300" y1="300" x2="300" y2="140"/><line x1="180" y1="200" x2="100" y2="140"/>
+      <line x1="180" y1="200" x2="120" y2="270"/><line x1="420" y1="200" x2="500" y2="140"/>
+      <line x1="420" y1="200" x2="490" y2="280"/><line x1="380" y1="420" x2="460" y2="490"/>
+      <line x1="380" y1="420" x2="300" y2="490"/><line x1="160" y1="400" x2="80" y2="460"/>
+      <line x1="160" y1="400" x2="100" y2="330"/><line x1="300" y1="140" x2="240" y2="70"/>
+      <line x1="300" y1="140" x2="360" y2="70"/><line x1="100" y1="140" x2="60" y2="80"/>
+      <line x1="500" y1="140" x2="540" y2="80"/><line x1="460" y1="490" x2="510" y2="540"/>
+      <line x1="80" y1="460" x2="40" y2="510"/>
+    </g>
+    <g fill="#5BBFCF">
+      <circle cx="300" cy="300" r="14"/><circle cx="180" cy="200" r="9"/><circle cx="420" cy="200" r="9"/>
+      <circle cx="380" cy="420" r="9"/><circle cx="160" cy="400" r="9"/><circle cx="300" cy="140" r="9"/>
+      <circle cx="100" cy="140" r="6"/><circle cx="120" cy="270" r="6"/><circle cx="500" cy="140" r="6"/>
+      <circle cx="490" cy="280" r="6"/><circle cx="460" cy="490" r="6"/><circle cx="300" cy="490" r="6"/>
+      <circle cx="80" cy="460" r="6"/><circle cx="100" cy="330" r="6"/><circle cx="240" cy="70" r="6"/>
+      <circle cx="360" cy="70" r="6"/><circle cx="60" cy="80" r="4"/><circle cx="540" cy="80" r="4"/>
+      <circle cx="510" cy="540" r="4"/><circle cx="40" cy="510" r="4"/>
+    </g>
+  </svg>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Molecular Immunology & Protein Engineering</div>
+    <h1>Engineering<br><em>immune molecules</em><br>for tomorrow's therapies</h1>
+    <p class="hero-lead">We investigate the molecular mechanisms of immune signal transduction and engineer novel protein binders — nanobodies, CAR-T constructs, and computational binders — targeting cancer and inflammatory disease.</p>
+    <a href="#research" class="hero-cta">View Research Projects</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div>
+        <div class="section-label">About the Lab</div>
+        <div class="ice-rule"></div>
+        <h2>Acıbadem University, Istanbul</h2>
+        <div class="about-stat-row">
+          <div class="stat-item">
+            <div class="stat-number">4</div>
+            <div class="stat-label">Active Research Projects</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">9</div>
+            <div class="stat-label">Lab Members</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">MBG</div>
+            <div class="stat-label">Molecular Biology & Genetics Dept.</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-text">
+        <p>The Erman Lab is based in the Department of Molecular Biology and Genetics at Acıbadem Mehmet Ali Aydınlar University in Istanbul, Turkey. We sit at the intersection of fundamental immunology and translational protein engineering.</p>
+        <p>Our work spans the design and characterization of nanobodies against inflammatory targets, engineering of CAR-T cell therapies, computational design of artificial protein binders, and structural studies of transcription factor multimerization domains.</p>
+        <p>We combine phage and yeast display with advanced computational methods — including BindCraft and BoltzGen — to discover and optimize next-generation biologics targeting cancer and autoimmune disease.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research">
+  <div class="section-inner">
+    <div class="section-label">Research Projects</div>
+    <div class="ice-rule"></div>
+    <h2>Current Research</h2>
+    <p class="section-intro">Four interconnected research directions combining structural biology, synthetic immunology, and machine-learning-aided protein design.</p>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <svg class="project-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="24" cy="24" r="14" stroke="#5BBFCF" stroke-width="1.5"/>
+          <circle cx="24" cy="24" r="6" fill="#5BBFCF" opacity="0.3"/><circle cx="24" cy="24" r="3" fill="#5BBFCF"/>
+          <line x1="24" y1="10" x2="24" y2="4" stroke="#5BBFCF" stroke-width="1.5"/>
+          <line x1="38" y1="24" x2="44" y2="24" stroke="#5BBFCF" stroke-width="1.5"/>
+          <line x1="24" y1="38" x2="24" y2="44" stroke="#5BBFCF" stroke-width="1.5"/>
+          <line x1="10" y1="24" x2="4" y2="24" stroke="#5BBFCF" stroke-width="1.5"/>
+          <circle cx="24" cy="4" r="2" fill="#5BBFCF"/><circle cx="44" cy="24" r="2" fill="#5BBFCF"/>
+          <circle cx="24" cy="44" r="2" fill="#5BBFCF"/><circle cx="4" cy="24" r="2" fill="#5BBFCF"/>
+        </svg>
+        <div class="project-tag">Cancer Immunotherapy</div>
+        <h3>Anti-CD19 CAR-T Cell Therapy</h3>
+        <p class="project-desc">We engineer Chimeric Antigen Receptor T cells targeting CD19, a surface antigen expressed on B-cell malignancies. Our approach uses nanobody-based VHH fragments as the antigen-recognition module, replacing conventional scFv domains to improve expression, stability, and reduce immunogenicity. We characterize CAR-T constructs in vitro for target-specific cytotoxicity, cytokine release, and serial killing of B-cell lymphoma and leukemia lines.</p>
+        <div class="project-methods">
+          <span class="method-tag">Lentiviral transduction</span><span class="method-tag">Flow cytometry</span>
+          <span class="method-tag">Cytotoxicity assays</span><span class="method-tag">VHH display</span>
+          <span class="method-tag">Primary T cell culture</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <svg class="project-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="18" width="32" height="12" rx="6" stroke="#5BBFCF" stroke-width="1.5"/>
+          <circle cx="16" cy="24" r="3" fill="#5BBFCF" opacity="0.5"/><circle cx="24" cy="24" r="3" fill="#5BBFCF"/>
+          <circle cx="32" cy="24" r="3" fill="#5BBFCF" opacity="0.5"/>
+          <path d="M14 18 Q14 8 24 8 Q34 8 34 18" stroke="#5BBFCF" stroke-width="1.5" fill="none"/>
+          <path d="M16 30 Q16 42 10 44" stroke="#5BBFCF" stroke-width="1.5" fill="none"/>
+          <path d="M32 30 Q32 42 38 44" stroke="#5BBFCF" stroke-width="1.5" fill="none"/>
+          <circle cx="10" cy="44" r="2" fill="#5BBFCF"/><circle cx="38" cy="44" r="2" fill="#5BBFCF"/>
+          <circle cx="24" cy="8" r="2" fill="#5BBFCF"/>
+        </svg>
+        <div class="project-tag">Inflammatory Disease</div>
+        <h3>Anti-inflammatory Nanobodies Targeting IL-1R / IL-1RAcP</h3>
+        <p class="project-desc">Interleukin-1 signaling through its receptor complex (IL-1R / IL-1RAcP) drives inflammation in autoimmune and autoinflammatory diseases. We develop camelid-derived VHH nanobodies that block the IL-1 receptor accessory protein to modulate downstream NF-κB and MAPK signaling. Candidates are identified by phage and yeast display, produced in bacterial periplasmic expression systems, purified by FPLC, and characterized for binding affinity by surface plasmon resonance.</p>
+        <div class="project-methods">
+          <span class="method-tag">Phage display</span><span class="method-tag">Yeast display</span>
+          <span class="method-tag">SPR / Biacore</span><span class="method-tag">Periplasmic expression</span>
+          <span class="method-tag">FPLC purification</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <svg class="project-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="24,6 42,38 6,38" stroke="#5BBFCF" stroke-width="1.5" fill="none"/>
+          <polygon points="24,14 36,34 12,34" stroke="#5BBFCF" stroke-width="1.5" fill="none" opacity="0.5"/>
+          <circle cx="24" cy="24" r="4" fill="#5BBFCF" opacity="0.4"/>
+          <circle cx="24" cy="6" r="2.5" fill="#5BBFCF"/><circle cx="42" cy="38" r="2.5" fill="#5BBFCF"/><circle cx="6" cy="38" r="2.5" fill="#5BBFCF"/>
+        </svg>
+        <div class="project-tag">Computational Protein Design</div>
+        <h3>Anti-PVRIG Artificial Binders via BindCraft & BoltzGen</h3>
+        <p class="project-desc">PVRIG is an immune checkpoint receptor that suppresses T and NK cell activity in the tumor microenvironment. We use BindCraft for hallucination-based binder design and BoltzGen for generative structure sampling to design de novo protein binders targeting the PVRIG extracellular domain. Computationally designed sequences are synthesized, expressed, and validated experimentally for fold fidelity and binding activity, establishing a pipeline from in silico design to functional binder.</p>
+        <div class="project-methods">
+          <span class="method-tag">BindCraft</span><span class="method-tag">BoltzGen</span>
+          <span class="method-tag">AlphaFold</span><span class="method-tag">Protein expression</span>
+          <span class="method-tag">Binding validation</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <svg class="project-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="16" cy="16" r="8" stroke="#5BBFCF" stroke-width="1.5" fill="none"/>
+          <circle cx="32" cy="32" r="8" stroke="#5BBFCF" stroke-width="1.5" fill="none"/>
+          <line x1="21.5" y1="21.5" x2="26.5" y2="26.5" stroke="#5BBFCF" stroke-width="2"/>
+          <circle cx="16" cy="16" r="3" fill="#5BBFCF" opacity="0.4"/><circle cx="32" cy="32" r="3" fill="#5BBFCF" opacity="0.4"/>
+          <circle cx="8" cy="8" r="2" fill="#5BBFCF"/><circle cx="40" cy="40" r="2" fill="#5BBFCF"/>
+          <line x1="8" y1="8" x2="12" y2="12" stroke="#5BBFCF" stroke-width="1"/>
+          <line x1="40" y1="40" x2="36" y2="36" stroke="#5BBFCF" stroke-width="1"/>
+        </svg>
+        <div class="project-tag">Structural Biology</div>
+        <h3>BTB Domain Multimerization in ZBTB Transcription Factors</h3>
+        <p class="project-desc">BTB domains mediate homo- and heterodimerization of zinc-finger transcription factors such as PATZ-1, creating platforms for epigenetic co-repressor recruitment. We combine X-ray crystallography, mutagenesis, yeast two-hybrid assays, and extended molecular dynamics simulations to decode the combinatorial rules of BTB domain dimerization in the ZBTB family. Understanding which BTB domains can pair has implications for cancer epigenetics and rational design of dominant-negative constructs.</p>
+        <div class="project-methods">
+          <span class="method-tag">X-ray crystallography</span><span class="method-tag">Yeast two-hybrid</span>
+          <span class="method-tag">Molecular dynamics</span><span class="method-tag">Mutagenesis</span>
+          <span class="method-tag">FPLC</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="section-inner">
+    <div class="section-label">Research Group</div>
+    <div class="ice-rule"></div>
+    <h2>The Team</h2>
+
+    <!-- PI -->
+    <div class="team-pi">
+      <div class="team-avatar">
+        <img src="photos/batu.jpg" alt="Prof. Batu Erman" style="width:100%;height:100%;object-fit:cover;object-position:top center;">
+      </div>
+      <div>
+        <div class="pi-name">Prof. Batu Erman</div>
+        <div class="pi-title">Principal Investigator · Professor of Molecular Biology & Genetics</div>
+        <div class="pi-bio">
+          <p>Batu Erman is a professor in the Department of Molecular Biology and Genetics at Acıbadem Mehmet Ali Aydınlar University, Istanbul. He received his training in molecular immunology and has spent his career investigating T lymphocyte development, transcription factor biology, and protein engineering.</p>
+          <p>His early work at the NIH National Cancer Institute with Alfred Singer established fundamental mechanisms of CD4/CD8 T cell lineage fate determination in the thymus. At Sabancı and Boğaziçi Universities, his lab expanded into structural studies of BTB domain transcription factors, nanobody engineering, and adoptive cell therapy. His current lab at Acıbadem combines these threads to engineer novel biologics against cancer and inflammatory disease.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Members -->
+    <div class="team-section-label">Lab Members</div>
+    <div class="members-grid">
+
+      <div class="member-card">
+        <div class="member-photo">
+          <img src="photos/busra.jpg" alt="Büşra Şimşek" style="width:100%;height:100%;object-fit:cover;object-position:top center;">
+        </div>
+        <div class="member-info">
+          <div class="member-name">Büşra Şimşek</div>
+          <div class="member-role">Postdoctoral Fellow</div>
+        </div>
+      </div>
+
+      <div class="member-card">
+        <div class="member-photo">
+          <img src="photos/ilgin.jpg" alt="Ilgın Akkaya" style="width:100%;height:100%;object-fit:cover;object-position:top center;">
+        </div>
+        <div class="member-info">
+          <div class="member-name">Ilgın Akkaya</div>
+          <div class="member-role">PhD Student</div>
+        </div>
+      </div>
+
+      <div class="member-card">
+        <div class="member-photo">
+          <img src="photos/gizem_cile.jpg" alt="Gizem Çile" style="width:100%;height:100%;object-fit:cover;object-position:top center;">
+        </div>
+        <div class="member-info">
+          <div class="member-name">Gizem Çile</div>
+          <div class="member-role">PhD Student</div>
+        </div>
+      </div>
+
+      <div class="member-card">
+        <div class="member-photo">
+          <img src="photos/oguzhan.jpg" alt="Erdoğan Oğuzhan Akyıldız" style="width:100%;height:100%;object-fit:cover;object-position:top center;">
+        </div>
+        <div class="member-info">
+          <div class="member-name">Erdoğan Oğuzhan Akyıldız</div>
+          <div class="member-role">PhD Student</div>
+        </div>
+      </div>
+
+      <div class="member-card">
+        <div class="member-photo">
+          <img src="photos/gizem_bulut.jpg" alt="Gizem Bulut" style="width:100%;height:100%;object-fit:cover;object-position:top center;">
+        </div>
+        <div class="member-info">
+          <div class="member-name">Gizem Bulut</div>
+          <div class="member-role">PhD Student</div>
+        </div>
+      </div>
+
+      <div class="member-card">
+        <div class="member-photo">
+          <img src="photos/alp.jpg" alt="Alp Ertunga Eyüpoğlu" style="width:100%;height:100%;object-fit:cover;object-position:top center;">
+        </div>
+        <div class="member-info">
+          <div class="member-name">Alp Ertunga Eyüpoğlu</div>
+          <div class="member-role">PhD Student</div>
+        </div>
+      </div>
+
+      <div class="member-card">
+        <div class="member-photo">
+          <img src="photos/yasemin.jpg" alt="Yasemin Polat" style="width:100%;height:100%;object-fit:cover;object-position:top center;">
+        </div>
+        <div class="member-info">
+          <div class="member-name">Yasemin Polat</div>
+          <div class="member-role">MSc Student</div>
+        </div>
+      </div>
+
+      <div class="member-card">
+        <div class="member-photo">
+          <img src="photos/sude.jpg" alt="Sude Albayrak" style="width:100%;height:100%;object-fit:cover;object-position:top center;">
+        </div>
+        <div class="member-info">
+          <div class="member-name">Sude Albayrak</div>
+          <div class="member-role">MSc Student</div>
+        </div>
+      </div>
+
+      <div class="member-card">
+        <div class="member-photo">
+          <img src="photos/gulsum.jpg" alt="Gülsüm Ayhan" style="width:100%;height:100%;object-fit:cover;object-position:top center;">
+        </div>
+        <div class="member-info">
+          <div class="member-name">Gülsüm Ayhan</div>
+          <div class="member-role">MSc Student</div>
+        </div>
+      </div>
+
+      <div class="member-card">
+        <div class="member-photo">
+          <img src="photos/ahmed.jpg" alt="Ahmed Selim Üzüm" style="width:100%;height:100%;object-fit:cover;object-position:top center;">
+        </div>
+        <div class="member-info">
+          <div class="member-name">Ahmed Selim Üzüm</div>
+          <div class="member-role">BSc Student</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- PAST MEMBERS -->
+    <div class="past-members-wrap">
+      <div class="team-section-label">Past Members</div>
+      <div class="past-members-grid">
+        <div class="past-card"><div class="past-photo"><img src="photos/egemen.jpg" alt="Egemen Erim" style="width:100%;height:100%;object-fit:cover;object-position:top center;"></div><div class="past-info"><div class="past-name">Egemen Erim</div><div class="past-degree">MSc · 2026</div><div class="past-thesis">Identification of the Mechanisms, Controlling Polymerization and Condensate Formation by ZBTB Transcription Factors</div></div></div>
+        <div class="past-card"><div class="past-photo"><img src="photos/eymen.jpg" alt="Eymen Gümüşdil" style="width:100%;height:100%;object-fit:cover;object-position:top center;"></div><div class="past-info"><div class="past-name">Eymen Gümüşdil</div><div class="past-degree">MSc · 2026</div><div class="past-thesis">Development of Affinity Tagged VHH Proteins for the Investigation of ZBTB Protein Condensates</div></div></div>
+        <div class="past-card"><div class="past-photo"><img src="photos/gizem_cile.jpg" alt="Gizem Çile" style="width:100%;height:100%;object-fit:cover;object-position:top center;"></div><div class="past-info"><div class="past-name">Gizem Çile</div><div class="past-degree">MSc · 2024</div><div class="past-thesis">Production of Nanobodies Targeting Interleukin-1 Receptor Type 1</div></div></div>
+        <div class="past-card"><div class="past-photo"><img src="photos/busra.jpg" alt="Büşra Şimşek" style="width:100%;height:100%;object-fit:cover;object-position:top center;"></div><div class="past-info"><div class="past-name">Büşra Şimşek</div><div class="past-degree">PhD · 2024</div><div class="past-affil">Postdoctoral Fellow, Erman Lab</div><div class="past-thesis">Generation Of Nanobody Based Chimeric Antigen Receptor Constructs Against CD19 Positive B Cell Lymphomas</div></div></div>
+        <div class="past-card"><div class="past-photo"><img src="photos/ege_ezen.jpg" alt="Ege Ezen" style="width:100%;height:100%;object-fit:cover;object-position:top center;"></div><div class="past-info"><div class="past-name">Ege Ezen</div><div class="past-degree">MSc · 2023</div><div class="past-affil">University of Zurich</div><div class="past-thesis">Computational Prediction and Experimental Demonstration of Dimerization and Polymerization in the ZBTB Protein Family</div></div></div>
+        <div class="past-card"><div class="past-photo"><img src="photos/ecem.jpg" alt="Ecem Ültanır" style="width:100%;height:100%;object-fit:cover;object-position:top center;"></div><div class="past-info"><div class="past-name">Ecem Ültanır</div><div class="past-degree">MSc · 2023</div><div class="past-affil">University of Vienna</div><div class="past-thesis">Investigation Of PVRIG As A Potential Target Of LRBA</div></div></div>
+        <div class="past-card"><div class="past-photo"><img src="photos/pegah.jpg" alt="Pegah Zahedimaram" style="width:100%;height:100%;object-fit:cover;object-position:top center;"></div><div class="past-info"><div class="past-name">Pegah Zahedimaram</div><div class="past-degree">PhD · 2022</div><div class="past-thesis">The Identification Of The Mechanisms Of LRBA Deficiency Dependent Defects In Regulatory T-Cell Function</div></div></div>
+        <div class="past-card"><div class="past-photo"><img src="photos/melike_gezen.jpg" alt="Melike Gezen" style="width:100%;height:100%;object-fit:cover;object-position:top center;"></div><div class="past-info"><div class="past-name">Melike Gezen</div><div class="past-degree">PhD · 2022</div><div class="past-thesis">Identification Of The Targets Of The Human Transcription Factor Patz1</div></div></div>
+        <div class="past-card"><div class="past-photo"><img src="photos/sarah_barakat.jpg" alt="Sarah Barakat" style="width:100%;height:100%;object-fit:cover;object-position:top center;"></div><div class="past-info"><div class="past-name">Sarah Barakat</div><div class="past-degree">PhD · 2022</div><div class="past-affil">Medipol University</div><div class="past-thesis">Isolation and characterization of nanobodies that bind the BTB domain of the PATZ1 transcription factor</div></div></div>
+        <div class="past-card"><div class="past-photo"><img src="photos/sofia.jpg" alt="Sofia Piepoli" style="width:100%;height:100%;object-fit:cover;object-position:top center;"></div><div class="past-info"><div class="past-name">Sofia Piepoli</div><div class="past-degree">PhD · 2020</div><div class="past-affil">UCSC</div><div class="past-thesis">Characterization of the PATZ1 BTB domain</div></div></div>
+        <div class="past-card"><div class="past-photo"><img src="photos/didem.jpg" alt="Didem Özkazanç Ünsal" style="width:100%;height:100%;object-fit:cover;object-position:top center;"></div><div class="past-info"><div class="past-name">Didem Özcazancç Ünsal</div><div class="past-degree">PhD · 2020</div><div class="past-thesis">Development of a Novel In Vitro Screening Method Using Genetically Modified NK-92 Cells Against Various Tumor Cells</div></div></div>
+        <div class="past-card"><div class="past-photo"><svg width="60" height="60" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="30" r="18" stroke="#5BBFCF" stroke-width="1.5"/><path d="M8 72 Q8 52 40 52 Q72 52 72 72" stroke="#5BBFCF" stroke-width="1.5" fill="none"/></svg></div><div class="past-info"><div class="past-name">Seden Bedir</div><div class="past-degree">MSc · 2020</div><div class="past-thesis">Functional Analysis Of A Novel Mutation In The CD70 Gene Leading To Primary Immunodeficiency Disease</div></div></div>
+        <div class="past-card"><div class="past-photo"><img src="photos/liyne.jpg" alt="Liyne Noğay" style="width:100%;height:100%;object-fit:cover;object-position:top center;"></div><div class="past-info"><div class="past-name">Liyne Noğay</div><div class="past-degree">MSc · 2019</div><div class="past-affil">Freiburg</div><div class="past-thesis">An Interaction Matrix of BTB Domain-Containing Transcription Factors</div></div></div>
+        <div class="past-card"><div class="past-photo"><img src="photos/sanem.jpg" alt="Sanem Sarıyar" style="width:100%;height:100%;object-fit:cover;object-position:top center;"></div><div class="past-info"><div class="past-name">Sanem Sarıyar</div><div class="past-degree">MSc · 2019</div><div class="past-affil">Uppsala</div><div class="past-thesis">Exploring Nanobodies Interrupting The Interaction Between p53 And Mdm4</div></div></div>
+        <div class="past-card"><div class="past-photo"><img src="photos/sinem.jpg" alt="Sinem Usluer" style="width:100%;height:100%;object-fit:cover;object-position:top center;"></div><div class="past-info"><div class="past-name">Sinem Usluer</div><div class="past-degree">MSc · 2019</div><div class="past-thesis">Identification Of Immunological Genes Important For Cytotoxicity</div></div></div>
+        <div class="past-card"><div class="past-photo"><img src="photos/hakan.jpg" alt="Hakan Taşkıran" style="width:100%;height:100%;object-fit:cover;object-position:top center;"></div><div class="past-info"><div class="past-name">Hakan Taşkıran</div><div class="past-degree">MSc · 2018</div><div class="past-affil">Freiburg</div><div class="past-thesis">Screening Of p53-Mdm2 Interaction Inhibitors Through Genome Editing, High-Content Screening, And Surface Plasmon Resonance</div></div></div>
+        <div class="past-card"><div class="past-photo"><img src="photos/nazife.jpg" alt="Nazife Tolay" style="width:100%;height:100%;object-fit:cover;object-position:top center;"></div><div class="past-info"><div class="past-name">Nazife Tolay</div><div class="past-degree">MSc · 2018</div><div class="past-thesis">Generation Of Reporter Cell Lines By Genome Editing To Probe p53 Activity</div></div></div>
+        <div class="past-card"><div class="past-photo"><img src="photos/canan.jpg" alt="Ece Canan Sayitoğlu" style="width:100%;height:100%;object-fit:cover;object-position:top center;"></div><div class="past-info"><div class="past-name">Ece Canan Sayitoğlu</div><div class="past-degree">PhD · 2017</div><div class="past-affil">Stanford University</div><div class="past-thesis">Intracellular Immunodynamics of Lentiviral Gene Delivery in Human Natural Killer Cells</div></div></div>
+        <div class="past-card"><div class="past-photo"><img src="photos/ronay.jpg" alt="Ronay Çetin" style="width:100%;height:100%;object-fit:cover;object-position:top center;"></div><div class="past-info"><div class="past-name">Ronay Çetin</div><div class="past-degree">MSc · 2017</div><div class="past-thesis">Targeting Transcription Factor Binding Sites Of The Interleukin 7 Receptor Gene Using Crispr/Cas9 Genome Editing</div></div></div>
+        <div class="past-card"><div class="past-photo"><img src="photos/bahar.jpg" alt="Bahar Shamloo" style="width:100%;height:100%;object-fit:cover;object-position:top center;"></div><div class="past-info"><div class="past-name">Bahar Shamloo</div><div class="past-degree">PhD · 2016</div><div class="past-affil">Legacy Health Research Institute</div><div class="past-thesis">Characterization Of The C-Terminal Domain Of The p53 Tumor Suppressor</div></div></div>
+        <div class="past-card"><div class="past-photo"><img src="photos/ahsen.jpg" alt="Ahsen Özcan" style="width:100%;height:100%;object-fit:cover;object-position:top center;"></div><div class="past-info"><div class="past-name">Ahsen Özcan</div><div class="past-degree">MSc · 2016</div><div class="past-thesis">Modeling Of The Mechanism Of The Glucocorticoid Resistance Using Crispr/Cas9 Mediated Genome Editing</div></div></div>
+        <div class="past-card"><div class="past-photo"><img src="photos/asma.jpg" alt="Asma Abdullah Al-Murtadha" style="width:100%;height:100%;object-fit:cover;object-position:top center;"></div><div class="past-info"><div class="past-name">Asma Abdullah Al-Murtadha</div><div class="past-degree">MSc · 2015</div><div class="past-thesis">Microscopic Analysis of The Aneuploidy Induced by The Mutation of the CCDC124 Gene</div></div></div>
+        <div class="past-card"><div class="past-photo"><img src="photos/emre_deniz.jpg" alt="Emre Deniz" style="width:100%;height:100%;object-fit:cover;object-position:top center;"></div><div class="past-info"><div class="past-name">Emre Deniz</div><div class="past-degree">PhD · 2014</div><div class="past-affil">Acıbadem University</div><div class="past-thesis">The Role Of PATZ1 Transcription Factor In The DNA Damage Response</div></div></div>
+        <div class="past-card"><div class="past-photo"><img src="photos/nazli.jpg" alt="Nazlı Keskin" style="width:100%;height:100%;object-fit:cover;object-position:top center;"></div><div class="past-info"><div class="past-name">Nazlı Keskin</div><div class="past-degree">PhD · 2014</div><div class="past-affil">Assistant Professor, Acıbadem University</div><div class="past-thesis">Identification Of PATZ1 Transcription Factor As A Novel Interacting Partner and Regulator Of The P53 Tumor Suppressor Protein</div></div></div>
+        <div class="past-card"><div class="past-photo"><img src="photos/gulperi.jpg" alt="Gülperi Yalçın" style="width:100%;height:100%;object-fit:cover;object-position:top center;"></div><div class="past-info"><div class="past-name">Gülperi Yalçın</div><div class="past-degree">MSc · 2014</div><div class="past-thesis">Genome Editing Of The IL-7 Receptor Gene Locus Using Talens</div></div></div>
+        <div class="past-card"><div class="past-photo"><img src="photos/seyda.jpg" alt="Şeyda Şaziye Temiz" style="width:100%;height:100%;object-fit:cover;object-position:top center;"></div><div class="past-info"><div class="past-name">Şeyda Şaziye Temiz</div><div class="past-degree">MSc · 2013</div><div class="past-thesis">Generation Of Xanthomonas Derived Tale Proteins That Inhibit Gene Transcription</div></div></div>
+        <div class="past-card"><div class="past-photo"><img src="photos/manolya.jpg" alt="Manolya Un" style="width:100%;height:100%;object-fit:cover;object-position:top center;"></div><div class="past-info"><div class="past-name">Manolya Un</div><div class="past-degree">MSc · 2011</div><div class="past-thesis">The Role of BTB/Zinc Finger Transcription Factor Patz1/MAZR in the Regulation of p53-mediated DNA Damage Response During T Cell Development</div></div></div>
+        <div class="past-card"><div class="past-photo"><img src="photos/izzet.jpg" alt="İzzet Mehmet Akçay" style="width:100%;height:100%;object-fit:cover;object-position:top center;"></div><div class="past-info"><div class="past-name">İzzet Mehmet Akçay</div><div class="past-degree">MSc · 2010</div><div class="past-thesis">Transcriptional Regulation of Il-7r alpha Gene In T Lymphocytes</div></div></div>
+        <div class="past-card"><div class="past-photo"><img src="photos/safak_cevik.jpg" alt="Şafak Işıl Çevik" style="width:100%;height:100%;object-fit:cover;object-position:top center;"></div><div class="past-info"><div class="past-name">Şafak Işıl Çevik</div><div class="past-degree">PhD · 2010</div><div class="past-thesis">The Role Of CD3 Delta Interacting Proteins In T-Cell Receptor Assembly and Signaling</div></div></div>
+        <div class="past-card"><div class="past-photo"><img src="photos/serkan.jpg" alt="Serkan Belkaya" style="width:100%;height:100%;object-fit:cover;object-position:top center;"></div><div class="past-info"><div class="past-name">Serkan Belkaya</div><div class="past-degree">MSc · 2009</div><div class="past-thesis">Identification Of The Interacting Protein Partners Of The Thpok Transcription Factor</div></div></div>
+        <div class="past-card"><div class="past-photo"><img src="photos/gamze.jpg" alt="Gamze Günal" style="width:100%;height:100%;object-fit:cover;object-position:top center;"></div><div class="past-info"><div class="past-name">Gamze Günal</div><div class="past-degree">MSc · 2009</div><div class="past-thesis">Molecular Biological Investigation Of Interleukin-7 Receptor Gene Expression In T Lymphocytes</div></div></div>
+        <div class="past-card"><div class="past-photo"><svg width="60" height="60" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="30" r="18" stroke="#5BBFCF" stroke-width="1.5"/><path d="M8 72 Q8 52 40 52 Q72 52 72 72" stroke="#5BBFCF" stroke-width="1.5" fill="none"/></svg></div><div class="past-info"><div class="past-name">Abdalsalam Omer Kmail</div><div class="past-degree">MSc · 2009</div><div class="past-thesis">Nuclear Translocation Of Nfat Family Proteins In Human Reporter Cell Lines</div></div></div>
+        <div class="past-card"><div class="past-photo"><img src="photos/ilcim.jpg" alt="M. İlçim Özlu" style="width:100%;height:100%;object-fit:cover;object-position:top center;"></div><div class="past-info"><div class="past-name">M. İlçim Özlu</div><div class="past-degree">MSc · 2009</div><div class="past-thesis">Identification Of The Interacting Partners Of Cd3d</div></div></div>
+        <div class="past-card"><div class="past-photo"><img src="photos/pinar.jpg" alt="Pınar Önal" style="width:100%;height:100%;object-fit:cover;object-position:top center;"></div><div class="past-info"><div class="past-name">Pınar Önal</div><div class="past-degree">MSc · 2007</div><div class="past-thesis">Screening of Plant factors that modulate the activation of the NF-kB transcription factor in mammalian cells</div></div></div>
+        <div class="past-card"><div class="past-photo"><img src="photos/safak_nalbant.jpg" alt="Şafak Işıl Nalbant" style="width:100%;height:100%;object-fit:cover;object-position:top center;"></div><div class="past-info"><div class="past-name">Şafak Işıl Nalbant</div><div class="past-degree">MSc · 2006</div><div class="past-thesis">Determination Of Cis-Acting Regulatory Elements Of The Il-7rα Gene Using Flow Cytometric Reporter Assays</div></div></div>
+        <div class="past-card"><div class="past-photo"><svg width="60" height="60" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="30" r="18" stroke="#5BBFCF" stroke-width="1.5"/><path d="M8 72 Q8 52 40 52 Q72 52 72 72" stroke="#5BBFCF" stroke-width="1.5" fill="none"/></svg></div><div class="past-info"><div class="past-name">Halil İbrahim Aksoylar</div><div class="past-degree">MSc · 2005</div><div class="past-thesis">Identification of Upstream Conserved Noncoding Sequences For The Analysis of Transcriptional Activation On Il-7 Receptor Alpha Gene</div></div></div>
+        <div class="past-card"><div class="past-photo"><img src="photos/sema.jpg" alt="Sema Kurtulus" style="width:100%;height:100%;object-fit:cover;object-position:top center;"></div><div class="past-info"><div class="past-name">Sema Kurtulus</div><div class="past-degree">MSc · 2005</div><div class="past-thesis">Genetic Reporter Assays To Study The Regulation Of Interleukin-7 Receptor Alpha Gene Expression</div></div></div>
+        <div class="past-card"><div class="past-photo"><img src="photos/gorkem.jpg" alt="Görkem Odabaş" style="width:100%;height:100%;object-fit:cover;object-position:top center;"></div><div class="past-info"><div class="past-name">Görkem Odabaş</div><div class="past-degree">Postdoc</div><div class="past-affil">Aarhus University, Denmark</div></div></div>
+        <div class="past-card"><div class="past-photo"><img src="photos/sinan.jpg" alt="Sinan Öcal" style="width:100%;height:100%;object-fit:cover;object-position:top center;"></div><div class="past-info"><div class="past-name">Sinan Öcal</div><div class="past-degree">Postdoc</div></div></div>
+        <div class="past-card"><div class="past-photo"><img src="photos/tugce.jpg" alt="Tuğçe Batur" style="width:100%;height:100%;object-fit:cover;object-position:top center;"></div><div class="past-info"><div class="past-name">Tuğçe Batur</div><div class="past-degree">MSc</div><div class="past-affil">Izmir Biogenome Institute</div></div></div>
+        <div class="past-card"><div class="past-photo"><img src="photos/emre_taskin.jpg" alt="Emre Taşkın" style="width:100%;height:100%;object-fit:cover;object-position:top center;"></div><div class="past-info"><div class="past-name">Emre Taşkın</div><div class="past-degree">Post-doc</div><div class="past-affil">Karabük University</div></div></div>
+        <div class="past-card"><div class="past-photo"><img src="photos/melike_berksoz.jpg" alt="Melike Berksöz" style="width:100%;height:100%;object-fit:cover;object-position:top center;"></div><div class="past-info"><div class="past-name">Melike Berksöz</div><div class="past-degree">PhD Student</div></div></div>
+        <div class="past-card"><div class="past-photo"><img src="photos/belkis.jpg" alt="Belkis Atasever" style="width:100%;height:100%;object-fit:cover;object-position:top center;"></div><div class="past-info"><div class="past-name">Belkis Atasever</div><div class="past-degree">Past Member</div><div class="past-affil">Üsküdar University</div></div></div>
+
+      </div>
+    </div>
+
+    <!-- SABANCI GRADUATES -->
+    <div class="past-members-wrap">
+      <div class="team-section-label">Sabancı University Graduates</div>
+      <div class="su-alumni-grid">
+
+        <div class="su-card"><div class="su-name">Diana Omarova</div><div class="su-year">SU’20</div><div class="su-affil">&nbsp;</div></div>
+        <div class="su-card"><div class="su-name">Minel Arinel</div><div class="su-year">SU’19</div><div class="su-affil">Duke University</div></div>
+        <div class="su-card"><div class="su-name">Ezgi Sengün</div><div class="su-year">SU’18</div><div class="su-affil">Radboud University</div></div>
+        <div class="su-card"><div class="su-name">Mehmet Oğuz Gök</div><div class="su-year">SU’18</div><div class="su-affil">Baylor College of Medicine</div></div>
+        <div class="su-card"><div class="su-name">Fulya Türker</div><div class="su-year">SU’17</div><div class="su-affil">Johns Hopkins University</div></div>
+        <div class="su-card"><div class="su-name">Zeynep Ilgın Kolabaş</div><div class="su-year">SU’17</div><div class="su-affil">Radboud University, Netherlands</div></div>
+        <div class="su-card"><div class="su-name">Eda Erata</div><div class="su-year">SU’16</div><div class="su-affil">Duke University</div></div>
+        <div class="su-card"><div class="su-name">Cansu Yıldırım</div><div class="su-year">SU’15</div><div class="su-affil">EPFL, Lausanne</div></div>
+        <div class="su-card"><div class="su-name">Liana Behmorias</div><div class="su-year">SU’15</div><div class="su-affil">Brandeis University</div></div>
+        <div class="su-card"><div class="su-name">Hazal Gizem Şentürk</div><div class="su-year">SU’15</div><div class="su-affil">Duke University &amp; Koç University</div></div>
+        <div class="su-card"><div class="su-name">Nirva Mumcuyan</div><div class="su-year">SU’14</div><div class="su-affil">Baylor College of Medicine</div></div>
+        <div class="su-card"><div class="su-name">Vedat Burak Ozan</div><div class="su-year">SU’14</div><div class="su-affil">&nbsp;</div></div>
+        <div class="su-card"><div class="su-name">Yonca Betül Karadeniz</div><div class="su-year">SU’12</div><div class="su-affil">&nbsp;</div></div>
+        <div class="su-card"><div class="su-name">Saba Nur Basköylü</div><div class="su-year">SU’12</div><div class="su-affil">Brown University</div></div>
+        <div class="su-card"><div class="su-name">Can Altunbulaklı</div><div class="su-year">SU’11</div><div class="su-affil">Swiss Allergy Institute</div></div>
+        <div class="su-card"><div class="su-name">İrem Undeğer</div><div class="su-year">SU’11</div><div class="su-affil">&nbsp;</div></div>
+        <div class="su-card"><div class="su-name">Ceren Özek</div><div class="su-year">SU’10</div><div class="su-affil">University of Pennsylvania</div></div>
+        <div class="su-card"><div class="su-name">Didem Ağaç</div><div class="su-year">SU’10</div><div class="su-affil">UT Southwestern</div></div>
+        <div class="su-card"><div class="su-name">Duygu Deniz Baş</div><div class="su-year">SU’10</div><div class="su-affil">EPFL, Lausanne</div></div>
+        <div class="su-card"><div class="su-name">Kıvılcım Öztürk</div><div class="su-year">SU’10</div><div class="su-affil">&nbsp;</div></div>
+        <div class="su-card"><div class="su-name">Begüm Irmak On</div><div class="su-year">SU’09</div><div class="su-affil">Boğaziçi University</div></div>
+        <div class="su-card"><div class="su-name">Duygu Saatçioğlu</div><div class="su-year">SU’09</div><div class="su-affil">Uppsala &amp; UT Southwestern</div></div>
+        <div class="su-card"><div class="su-name">Erkin Kuru</div><div class="su-year">SU’09</div><div class="su-affil">Indiana University</div></div>
+        <div class="su-card"><div class="su-name">Sine Yağanoğlu</div><div class="su-year">SU’08</div><div class="su-affil">ETH Zürich</div></div>
+        <div class="su-card"><div class="su-name">Başak Burcu Çiçek</div><div class="su-year">SU’08</div><div class="su-affil">Charité Berlin</div></div>
+        <div class="su-card"><div class="su-name">Emir Tınaztepe</div><div class="su-year">SU’08</div><div class="su-affil">Boğaziçi / NYU School of Medicine</div></div>
+        <div class="su-card"><div class="su-name">Pınar Ayata</div><div class="su-year">SU’07</div><div class="su-affil">Rockefeller University</div></div>
+
+      </div>
+    </div>
+
+    <!-- BOGAZICI GRADUATES -->
+    <div class="past-members-wrap">
+      <div class="team-section-label">Boğaziçi University Graduates</div>
+      <div class="su-alumni-grid">
+
+        <div class="su-card"><div class="su-name">Mustafa Tuncay</div><div class="su-year">BU’22</div><div class="su-affil">Boston University</div></div>
+        <div class="su-card"><div class="su-name">Berkay Engin</div><div class="su-year">BU’23</div><div class="su-affil">Boston University</div></div>
+        <div class="su-card"><div class="su-name">İzem Devecioğlu</div><div class="su-year">BU</div><div class="su-affil">Germany</div></div>
+        <div class="su-card"><div class="su-name">Selen Balkan</div><div class="su-year">BU</div><div class="su-affil">Germany</div></div>
+        <div class="su-card"><div class="su-name">Sığla Özaydın</div><div class="su-year">BU</div><div class="su-affil">&nbsp;</div></div>
+        <div class="su-card"><div class="su-name">Sude Ezen</div><div class="su-year">BU</div><div class="su-affil">&nbsp;</div></div>
+        <div class="su-card"><div class="su-name">Canberk Yeşilada</div><div class="su-year">BU</div><div class="su-affil">University of Jena, Germany</div></div>
+
+      </div>
+    </div>
+
+    <!-- ACIBADEM GRADUATES -->
+    <div class="past-members-wrap">
+      <div class="team-section-label">Acıbadem University Graduates</div>
+      <div class="su-alumni-grid">
+
+        <div class="su-card"><div class="su-name">İclal Güneşli</div><div class="su-year">ACU'26</div><div class="su-affil">University of Bonn</div></div>
+        <div class="su-card"><div class="su-name">Sudenaz Öner</div><div class="su-year">ACU'26</div><div class="su-affil">&nbsp;</div></div>
+        <div class="su-card"><div class="su-name">Aslım Naz Pak</div><div class="su-year">ACU'26</div><div class="su-affil">&nbsp;</div></div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section id="publications">
+  <div class="section-inner">
+    <div class="section-label">Selected Publications</div>
+    <div class="ice-rule"></div>
+    <h2>Recent Work</h2>
+    <p class="section-intro">Based on articles retrieved from PubMed. Key publications from our group, sorted by recency.</p>
+
+    <div class="pub-list">
+
+      <div class="pub-item">
+        <div class="pub-year">2026</div>
+        <div>
+          <div class="pub-title"><a href="https://doi.org/10.3390/jof12050305" target="_blank">Functional Characterization of BbroAFP Reveals Its Pleiotropic Antifungal Activity</a></div>
+          <div class="pub-authors">Örçen A, Doğan Y, Tulimat A, Goncu B, Erman B, Bayram Akçapınar G</div>
+          <div class="pub-journal">Journal of Fungi · 2026</div>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-year">2023</div>
+        <div>
+          <div class="pub-title"><a href="https://doi.org/10.1111/febs.16905" target="_blank">Dimerization choice and alternative functions of ZBTB transcription factors</a></div>
+          <div class="pub-authors">Barakat S, Ezen E, Devecioğlu İ, Gezen M, Piepoli S, Erman B</div>
+          <div class="pub-journal">The FEBS Journal · 2023 · Vol. 291(2): 237–255</div>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-year">2023</div>
+        <div>
+          <div class="pub-title"><a href="https://doi.org/10.1016/j.csbj.2023.07.022" target="_blank">Human ACE2 orthologous peptide sequences show better binding affinity to SARS-CoV-2 RBD domain</a></div>
+          <div class="pub-authors">Mahmoudi Azar L, Öncel MM, Karaman E, Eyüpoğlu AE, Erman B, Khan AM, Uysal S et al.</div>
+          <div class="pub-journal">Computational and Structural Biotechnology Journal · 2023 · Vol. 21: 4096–4109</div>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-year">2023</div>
+        <div>
+          <div class="pub-title"><a href="https://doi.org/10.1186/s12896-023-00785-7" target="_blank">Expression and characterization of recombinant IL-1Ra in Aspergillus oryzae as a system</a></div>
+          <div class="pub-authors">Mahmoudi Azar L, Karaman E, Beyaz B, Eyüpoğlu AE, Kizilel S, Erman B, Uysal S et al.</div>
+          <div class="pub-journal">BMC Biotechnology · 2023 · 23:15</div>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-year">2022</div>
+        <div>
+          <div class="pub-title"><a href="https://doi.org/10.26508/lsa.202201474" target="_blank">Sibling rivalry among the ZBTB transcription factor family: homodimers versus heterodimers</a></div>
+          <div class="pub-authors">Piepoli S, Barakat S, Nogay L, Şimşek B, Akkose U, Taskiran H, Tolay N, Gezen M, Erman B et al.</div>
+          <div class="pub-journal">Life Science Alliance · 2022 · Vol. 5(11)</div>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-year">2022</div>
+        <div>
+          <div class="pub-title"><a href="https://doi.org/10.1038/s41590-022-01187-1" target="_blank">Reversal of the T cell immune system reveals the molecular basis for T cell lineage fate determination in the thymus</a></div>
+          <div class="pub-authors">Shinzawa M, Moseman EA, Gossa S, Bhattacharya A, Erman B, Singer A et al.</div>
+          <div class="pub-journal">Nature Immunology · 2022 · Vol. 23(5): 731–742</div>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-year">2022</div>
+        <div>
+          <div class="pub-title"><a href="https://doi.org/10.1016/j.freeradbiomed.2022.02.031" target="_blank">Nanobodies as molecular imaging probes</a></div>
+          <div class="pub-authors">Barakat S, Berksöz M, Zahedimaram P, Piepoli S, Erman B</div>
+          <div class="pub-journal">Free Radical Biology & Medicine · 2022 · Vol. 182: 260–275</div>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-year">2020</div>
+        <div>
+          <div class="pub-title"><a href="https://doi.org/10.1107/S2059798320005355" target="_blank">Structural analysis of the PATZ1 BTB domain homodimer</a></div>
+          <div class="pub-authors">Piepoli S, Alt AO, Atilgan C, Mancini EJ, Erman B</div>
+          <div class="pub-journal">Acta Crystallographica Section D · 2020 · Vol. 76(Pt 6): 581–593</div>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-year">2019</div>
+        <div>
+          <div class="pub-title"><a href="https://doi.org/10.1002/eji.201948140" target="_blank">Engineering antigen-specific NK cell lines against the melanoma-associated antigen tyrosinase via TCR gene transfer</a></div>
+          <div class="pub-authors">Parlar A, Sayitoglu EC, Ozkazanc D, Pamukcu C, Aras M, Zahedimaram P, Erman B, Sutlu T et al.</div>
+          <div class="pub-journal">European Journal of Immunology · 2019 · Vol. 49(8): 1278–1290</div>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-year">2017</div>
+        <div>
+          <div class="pub-title"><a href="https://doi.org/10.1038/ni.3847" target="_blank">Identification of lineage-specifying cytokines that signal all CD8-cytotoxic-lineage-fate decisions in the thymus</a></div>
+          <div class="pub-authors">Etzensperger R, Kadakia T, Tai X, Erman B, Singer A et al.</div>
+          <div class="pub-journal">Nature Immunology · 2017 · Vol. 18(11): 1218–1227</div>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-year">2015</div>
+        <div>
+          <div class="pub-title"><a href="https://doi.org/10.1128/MCB.01475-14" target="_blank">PATZ1 is a DNA damage-responsive transcription factor that inhibits p53 function</a></div>
+          <div class="pub-authors">Keskin N, Deniz E, Eryilmaz J, Un M, Batur T, Erman B et al.</div>
+          <div class="pub-journal">Molecular and Cellular Biology · 2015 · Vol. 35(10): 1741–1753</div>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-year">2013</div>
+        <div>
+          <div class="pub-title"><a href="https://doi.org/10.1016/j.immuni.2013.02.022" target="_blank">Foxp3 transcription factor is proapoptotic and lethal to developing regulatory T cells unless counterbalanced by cytokine survival signals</a></div>
+          <div class="pub-authors">Tai X, Erman B, Alag A, Mu J, Kimura M, Singer A et al.</div>
+          <div class="pub-journal">Immunity · 2013 · Vol. 38(6): 1116–1128</div>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-year">2012</div>
+        <div>
+          <div class="pub-title"><a href="https://doi.org/10.1084/jem.20121505" target="_blank">Conditional deletion of cytokine receptor chains reveals that IL-7 and IL-15 specify CD8 cytotoxic lineage fate in the thymus</a></div>
+          <div class="pub-authors">McCaughtry TM, Etzensperger R, Erman B, Singer A et al.</div>
+          <div class="pub-journal">The Journal of Experimental Medicine · 2012 · Vol. 209(12): 2263–2276</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="pub-more">
+      <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Erman+Batu%5BAuthor%5D" target="_blank">View all publications on PubMed →</a>
+    </div>
+  </div>
+</section>
+
+<!-- IP -->
+<section id="ip">
+  <div class="section-inner">
+    <div class="section-label">Intellectual Property</div>
+    <div class="ice-rule"></div>
+
+    <div class="ip-list">
+
+      <div class="ip-item">
+        <div class="ip-status ip-pending">Pending</div>
+        <div class="ip-body">
+          <div class="ip-title">Interleukin-1 type 1 receptor single-chain-polypeptide binders</div>
+          <div class="ip-meta">2026 · TürkPatent · Application No. 2026/000334</div>
+        </div>
+      </div>
+
+      <div class="ip-item">
+        <div class="ip-status ip-pending">Pending</div>
+        <div class="ip-body">
+          <div class="ip-title">Human CD19-Specific Single-Chain-Polypeptide Binders and Uses Thereof</div>
+          <div class="ip-meta">2026 · TürkPatent · Application No. 2026/024185</div>
+        </div>
+      </div>
+
+      <div class="ip-item">
+        <div class="ip-status ip-granted">Published</div>
+        <div class="ip-body">
+          <div class="ip-title">Natural Killer (NK) Cells Expressing An Antigen-Specific Functional T Cell Receptor (TCR) Complex, Methods For Production Thereof, And Methods For Therapeutic Use Thereof</div>
+          <div class="ip-meta">2023 · <a href="https://patents.google.com/patent/US11752172B2" target="_blank">US11752172B2</a> · <a href="https://patents.google.com/patent/WO2018129199A1" target="_blank">WO2018129199A1</a></div>
+        </div>
+      </div>
+
+      <div class="ip-item">
+        <div class="ip-status ip-granted">Published</div>
+        <div class="ip-body">
+          <div class="ip-title">Novel DNA Polymerase Gamma Inhibitor And Uses Thereof</div>
+          <div class="ip-meta">2023 · <a href="https://patents.google.com/patent/US20210275548A1" target="_blank">US20210275548A1</a> · <a href="https://patents.google.com/patent/EP3810147A1" target="_blank">EP3810147A1</a> · <a href="https://patents.google.com/patent/WO2020005171A1" target="_blank">WO2020005171A1</a></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="contact-grid">
+      <div>
+        <div class="section-label">Contact</div>
+        <div class="ice-rule"></div>
+        <div class="contact-details">
+          <div class="contact-row">
+            <div class="contact-row-label">Location</div>
+            <div class="contact-row-val">Department of Molecular Biology and Genetics<br>Acıbadem Mehmet Ali Aydınlar University<br>Istanbul, Turkey</div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-row-label">Email</div>
+            <div class="contact-row-val"><a href="mailto:batu.erman@acibadem.edu.tr">batu.erman@acibadem.edu.tr</a></div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-row-label">Website</div>
+            <div class="contact-row-val"><a href="https://ermanlab.github.io" target="_blank">ermanlab.github.io</a></div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-row-label">Positions</div>
+            <div class="contact-row-val">We welcome motivated graduate students and postdoctoral researchers. Send your CV and a brief statement of interest to the email above.</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <p class="contact-message">
+          "We investigate molecular mechanisms of signal transduction and<br>
+          <span>engineer the molecules of immunity.</span>"
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-left">Erman Lab · Acıbadem University · Istanbul</div>
+  <div class="footer-right">Molecular Biology &amp; Genetics</div>
+</footer>
+
+</body>
+</html>
